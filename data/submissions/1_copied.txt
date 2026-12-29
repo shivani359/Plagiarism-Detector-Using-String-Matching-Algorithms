@@ -1,0 +1,1 @@
+Phishing remains one of the most common ways attackers steal passwords. A convincing email directs the victim to a fake login page that records every keystroke. Multi factor authentication and regular user training greatly reduce the success of these attacks.

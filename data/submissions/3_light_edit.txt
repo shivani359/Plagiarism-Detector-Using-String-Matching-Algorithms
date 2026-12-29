@@ -1,0 +1,1 @@
+A database index is a separate data structure that helps the engine find rows without scanning the entire table. Indexes speed up reads but add storage cost and slow writes, so they should be picked according to real query patterns.

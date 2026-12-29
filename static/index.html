@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plagiarism Detector</title>
+<style>body{font:16px/1.6 Georgia,serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1d2733}
+textarea{width:100%;box-sizing:border-box;font:inherit}button{font:inherit;padding:.4rem 1rem}
+mark{background:#ffe066}td,th{padding:.3rem .8rem;text-align:left}#t{white-space:pre-wrap}</style>
+<h1>Plagiarism Detector</h1><textarea id="s" rows="10" placeholder="Paste a submission"></textarea>
+<button id="go">Check submission</button><h2 id="o"></h2><p id="t"></p><table id="r"></table>
+<script>
+go.onclick=async()=>{const text=s.value;if(!text.trim())return;
+const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+if(!res.ok){o.textContent='Could not check. Use at most 20,000 characters.';return}
+const d=await res.json(),c=Array.from(text);o.textContent=`Score ${d.overall}/100 (${d.verdict})`;
+t.textContent='';let p=0;for(const[a,b]of d.spans){t.append(c.slice(p,a).join(''));const m=document.createElement('mark');m.textContent=c.slice(a,b).join('');t.append(m);p=b}
+t.append(c.slice(p).join(''));r.textContent='';
+for(const row of [['Source','Score','Exact','TF-IDF'],...d.sources.map(x=>[x.doc_id,x.score,x.exact,x.tfidf])]){const tr=r.insertRow();row.forEach(v=>tr.insertCell().textContent=v)}};
+</script>
